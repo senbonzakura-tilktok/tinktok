@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Firebase Test Form</title>
+
+<style>
+  body {
+    background: #000;
+    color: #fff;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .form-box {
+    background: #111;
+    padding: 30px;
+    border-radius: 12px;
+    width: 320px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.1);
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: none;
+    background: #222;
+    color: #fff;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #e60033;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #ff0044;
+  }
+</style>
+</head>
+<body>
+
+<div class="form-box">
+  <h2>ログイン</h2>
+  <input type="email" id="email" placeholder="メールアドレス">
+  <input type="password" id="password" placeholder="パスワード">
+  <button onclick="sendData()">送信</button>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+
+<script>
+  // ★あなたの Firebase 設定に置き換えてください
+const firebaseConfig = {
+  apiKey: "AIzaSyDaj9aipffo09mTpVIsHdWqv2H102tupHk",
+  authDomain: "niknok-bd411.firebaseapp.com",
+  databaseURL: "https://niknok-bd411-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "niknok-bd411",
+  storageBucket: "niknok-bd411.firebasestorage.app",
+  messagingSenderId: "426731943072",
+  appId: "1:426731943072:web:1edfa881ecc14e2686c5c5"
+};
+
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  function sendData() {
+    const email = document.getElementById("email").value;
+    const pass  = document.getElementById("password").value;
+
+    if (!email || !pass) {
+      alert("メールアドレスとパスワードを入力してください");
+      return;
+    }
+
+    // Firebase に保存（テスト用）
+    db.ref("test-users").push({
+      email: email,
+      password: pass,
+      timestamp: Date.now()
+    })
+    .then(() => {
+      alert("送信しました（テスト用）");
+      document.getElementById("email").value = "";
+      document.getElementById("password").value = "";
+    })
+    .catch((error) => {
+      alert("エラー: " + error);
+    });
+  }
+</script>
+
+</body>
+</html>

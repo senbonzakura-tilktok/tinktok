@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>TikTok-千本桜</title>
+  <style>
+
+    a {
+      color: white;
+      text-decoration: none;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #000;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 360px;
+      padding: 24px 20px 32px;
+      background: #111;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .login-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .login-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .login-btn:hover {
+      background: #222;
+      border-color: #555;
+    }
+
+    .icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: #444;
+      display: inline-block;
+    }
+
+    .note {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #aaa;
+      margin-bottom: 16px;
+    }
+
+    .note a {
+      color: #4cc9ff;
+      text-decoration: none;
+    }
+
+    .note a:hover {
+      text-decoration: underline;
+    }
+
+    .signup {
+      font-size: 13px;
+      text-align: center;
+      color: #ccc;
+    }
+
+    .signup a {
+      color: #4cc9ff;
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: 4px;
+    }
+
+    .signup a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">TikTokにログイン</div>
+
+    <div class="login-list">
+      <button class="login-btn">
+        <span class="icon"></span>
+        <span>QRコードを使う</span>
+      </button>
+
+      <button class="login-btn">
+        <span class="icon"></span>
+        <span>電話番号 / メール / ユーザー名を使う</span>
+      </button>
+
+      <button class="login-btn">
+        <span class="icon"></span>
+        <span>LINEで続ける</span>
+      </button>
+
+      <button class="login-btn">
+        <span class="icon"></span>
+        <span><a href="./google.html">Googleで続ける</a></span>
+      </button>
+
+      <button class="login-btn">
+        <span class="icon"></span>
+        <span>Facebookで続ける</span>
+      </button>
+
+      <button class="login-btn">
+        <span class="icon"></span>
+        <span>カカオトークで続ける</span>
+      </button>
+    </div>
+
+    <div class="note">
+      日本に位置するアカウントで継続すると、あなたは
+      <a href="#">TikTokの利用規約</a>に同意し、
+      <a href="#">TikTokのプライバシーポリシー</a>を読んでみなされます。
+    </div>
+
+    <div class="signup">
+      事前アカウントはお持ちではありませんか？
+      <a href="#">登録</a>
+    </div>
+  </div>
+</body>
+</html>
